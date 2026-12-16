@@ -1,5 +1,6 @@
 // Longitude, latitude. The route references keys so returning to a city reuses its pin.
 const cities = {
+  birth: ['Belo Horizonte', -43.94, -19.92, 10, -31],
   home: ['São João del-Rei', -44.26, -21.14, 30, -8],
   school: ['São José dos Campos', -45.88, -23.18, 25, 22],
   usp: ['São Carlos', -47.89, -22.02, -25, 12],
@@ -9,6 +10,7 @@ const cities = {
 };
 
 const journey = [
+  ['birth', 'Birthplace · Minas Gerais', 'I was born in Belo Horizonte and moved to São João del-Rei when I was very young.'],
   ['home', 'Childhood · Minas Gerais', 'I grew up in São João del-Rei before moving to São Paulo state in my early teens.'],
   ['school', 'School · São Paulo state', 'I prepared for university entrance exams here and chose computer engineering at USP.'],
   ['usp', 'University · Brazil', 'I joined EESC Finance and SAEComp and researched impulsive differential equations at USP.'],
@@ -22,6 +24,7 @@ const journey = [
 const trips = [];
 
 const milestones = [
+  ['Birthplace', 'Minas Gerais, Brazil'],
   ['Early years', 'Minas Gerais, Brazil'],
   ['Before 2020', 'University entrance exams'],
   ['2020 – 2023', 'University of São Paulo'],

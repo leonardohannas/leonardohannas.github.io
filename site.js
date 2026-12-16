@@ -57,7 +57,7 @@ function draw() {
   paths.forEach((path,i) => {
     const [a,b] = screen(journey[i-1][0]);
     const [c,d] = screen(journey[i][0]);
-    const bend = [0,.38,.35,-.18,.34,-.18,.32,-.23][i] ?? .2;
+    const bend = [0,.36,.38,.35,-.18,.34,-.18,.32,-.23][i] ?? .2;
     const midX = (a+c)/2+(b-d)*bend;
     const midY = (b+d)/2+(c-a)*bend;
     path.setAttribute('d','M'+a+' '+b+' Q'+midX+' '+midY+' '+c+' '+d);
@@ -116,7 +116,7 @@ function select(i,auto=false) {
   });
   pins.forEach(({group},id)=>group.classList.toggle('active',id===key));
   const [x,y]=point(key);
-  const regional = kind==='remote' || [3,5].includes(selected);
+  const regional = kind==='remote' || [4,6].includes(selected);
   move(regional ? overview : {x,y,k:Math.min(width/38,height/26)});
 }
 journey.forEach(([key,period,note,type],i)=>{
