@@ -210,3 +210,5 @@ body{font:16.5px/1.65 Charter,"Bitstream Charter","Iowan Old Style","Palatino Li
 .entry-logos img[data-brand="finance"][src$=".webp"]{padding:0;object-fit:cover}
 .entry-logos .brand-logo:has(img[data-brand="saecomp"]){width:56px;height:56px}
 .entry-logos img[data-brand="saecomp"]{padding:0;object-fit:cover}
+.entry-logos .brand-logo:has(img[data-brand="theatre"]){width:64px;height:64px;border-radius:50%}
+.entry-logos img[data-brand="theatre"]{padding:0;object-fit:contain;background:#000}

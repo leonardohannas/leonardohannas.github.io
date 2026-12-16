@@ -9,3 +9,4 @@
 - [briko](https://brikoseguros.com/assets/company-website/img/home/logo-briko.svg?v=230374285d)
 - [poliedro](https://www.sistemapoliedro.com.br/app/themes/se-theme/resources/assets/img/logo-poliedro-se.svg?1.15.3)
 - EESC Finance and SAEComp — supplied by Leonardo Hannas
+- Théâtre Français — supplied by Leonardo Hannas · [Instagram](https://www.instagram.com/theatrefrancais_telecomparis/)
