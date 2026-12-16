@@ -6,8 +6,8 @@ Edit the profile, timeline and project cards in index.html, the palette and resp
 ## Map
 
 Natural Earth public-domain boundaries, simplified equirectangular projection.
-The original three locations have custom labels in index.html and descriptions in places.js.
-For new trips, add objects to the trips array in places.js with title, period and description strings and numeric lat and lon in decimal degrees. The script creates keyboard-accessible selectors and pins automatically. West and south are negative.
+Edit cities and journey in places.js. The final two city fields offset labels in SVG units. Institutional icons use Google S2 with a text fallback.
+For new trips, add arrays to trips in places.js with name, longitude, latitude and description. Coordinates are in decimal degrees. The script creates keyboard-accessible selectors and pins automatically. West and south are negative.
 
 ## Deployment
 

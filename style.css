@@ -145,3 +145,30 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
  .hero .eyebrow{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.entry{padding-left:58px}
+.mark{position:absolute;left:0;top:0;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font:bold 13px Georgia;color:var(--accent);background:var(--soft)}
+.mark img{position:absolute;width:100%;height:100%;object-fit:contain;background:white;padding:6px}
+.mapcanvas svg{aspect-ratio:365/260}
+.mapcanvas svg[data-mode=world]{aspect-ratio:900/430}
+#map .marker text{font-size:7px}
+.route{stroke-dasharray:none;opacity:.75}
+.route.current{stroke-width:2.5;opacity:1}
+.route.remote{stroke-dasharray:6 5;stroke:#c05a28}
+.legend{display:flex;gap:16px;padding:14px 18px;flex-wrap:wrap;font-size:12px}
+.legend span:before{content:"";display:inline-block;width:26px;border-top:2px solid var(--accent);margin:0 7px 3px 0}
+.legend span+span:before{border-top:2px dashed #c05a28}
+.maptools button[aria-pressed=true]{color:var(--accent);background:var(--soft)}
+.mapinfo{padding-top:0}
+@media(max-width:840px){.navlinks{gap:10px}.navlinks a{font-size:12px}}
+@media(max-width:480px){
+ .navlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 8px;text-align:center}
+ html{scroll-padding-top:150px}
+ .entry{padding-left:0}
+ .entry-top{padding-left:48px;min-height:44px;flex-direction:column}
+ .mark{width:38px;height:38px}
+ .maptop>span{display:none}
+ .legend,.places{padding:10px;gap:5px}
+ .place{font-size:11px}
+ .mapinfo{padding:10px}
+}

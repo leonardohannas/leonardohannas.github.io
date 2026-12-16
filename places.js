@@ -1,6 +1,22 @@
-const places={saocarlos:{title:'São Carlos',period:'2020–2026 · Brazil',description:'University of São Paulo — computer engineering studies and undergraduate research.'},
-paris:{title:'Paris region',period:'2023–2025 · France',description:'Télécom Paris and Paris Dauphine – PSL — engineering dual degree, digital economy and applied research.'},
-bordeaux:{title:'Bordeaux',period:'2025 · France',description:'OVHcloud — professional experience in data analytics.'}};
+// Longitude, latitude. The route references keys so returning to a city reuses its pin.
+const cities = {
+  home: ['São João del-Rei', -44.26, -21.14, 30, -8],
+  school: ['São José dos Campos', -45.88, -23.18, 25, 22],
+  usp: ['São Carlos', -47.89, -22.02, -25, 12],
+  paris: ['Paris', 2.35, 48.86, 16, -10],
+  bordeaux: ['Bordeaux', -0.58, 44.84, 14, 15],
+  us: ['Framingham', -71.42, 42.28, -12, -15]
+};
 
-// Add trips here. Each entry uses {title, period, description, lat, lon}.
+const journey = [
+  ['home', 'Childhood · Minas Gerais', 'I grew up in São João del-Rei before moving to São Paulo state in my early teens.'],
+  ['school', 'School · São Paulo state', 'I prepared for university entrance exams here and chose computer engineering at USP.'],
+  ['usp', 'University · Brazil', 'I joined EESC Finance and SAEComp and researched impulsive differential equations at USP.'],
+  ['paris', 'Engineering & economics · France', 'I studied at Télécom Paris and Paris Dauphine – PSL, worked on digital markets research and performed in French.'],
+  ['bordeaux', 'Industry · France', 'I built data tools and dashboards at OVHcloud.'],
+  ['usp', 'Return to USP · Brazil', 'Back in São Carlos, I worked on my thesis on option replication and transaction costs.'],
+  ['home', 'Home today · Brazil', 'I now work from São João del-Rei with colleagues in Massachusetts.'],
+  ['us', 'Remote work · United States', 'Framingham is where my team at Briko is based. I work with them from Brazil.', 'remote']
+];
+// Add trips as [name, longitude, latitude, short description].
 const trips = [];
