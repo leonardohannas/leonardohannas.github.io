@@ -184,3 +184,25 @@ body{font:16.5px/1.65 Charter,"Bitstream Charter","Iowan Old Style","Palatino Li
  html{scroll-padding-top:145px}
  .records article{grid-template-columns:1fr;gap:3px}
 }
+
+/* Affiliation marks keep their own proportions and a neutral background. */
+.affiliations{padding:0 0 30px}
+.affiliations h2{font:700 21px/1.4 Charter,Georgia,serif;margin-bottom:16px}
+.logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.brand-logo{display:grid;place-items:center;position:relative;background:white;color:#20232a;border:1px solid var(--line);border-radius:9px;text-align:center;overflow:hidden;min-width:0;height:78px;font:600 13px/1.2 system-ui}
+.brand-logo img{position:absolute;background:white;width:100%;height:100%;padding:13px;object-fit:contain}
+.brand-logo img[data-brand=usp]{filter:grayscale(1) contrast(2)}
+.brand-logo:hover{border-color:var(--accent);text-decoration:none}
+.funding{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--muted);font:13px system-ui}
+.funding a{width:110px;height:42px}
+.funding img{padding:6px}
+.entry:has(.entry-logos){padding-left:0}
+.entry-logos{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.entry-logos a{width:103px;height:53px}
+.entry-logos img{padding:7px}
+.entry-logos a:has([data-brand=dauphine]),.entry-logos a:has([data-brand=ip]){width:min(145px,46%);height:65px}
+@media(max-width:850px){.logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){
+ .logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .entry:has(.entry-logos) .entry-top{padding-left:0}
+}

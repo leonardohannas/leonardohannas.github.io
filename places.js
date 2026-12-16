@@ -14,7 +14,7 @@ const journey = [
   ['home', 'Childhood · Minas Gerais', 'I grew up in São João del-Rei before moving to São Paulo state in my early teens.'],
   ['school', 'School · São Paulo state', 'I prepared for entrance exams at Poliedro Educação and chose Computer Engineering at USP.'],
   ['usp', 'University · Brazil', 'I joined EESC Finance and SAEComp and researched impulsive differential equations at USP.'],
-  ['paris', 'Engineering & economics · France', 'I studied at Télécom Paris and Paris Dauphine – PSL, worked on digital markets research and performed in French.'],
+  ['paris', 'Engineering & economics · France', 'I studied engineering at Télécom Paris and pursued the Master IREN at Paris Dauphine – PSL and Institut Polytechnique de Paris.'],
   ['bordeaux', 'Industry · France', 'I built data tools and dashboards at OVHcloud.'],
   ['usp', 'Return to USP · Brazil', 'Back in São Carlos, I worked on my thesis on option replication and transaction costs.'],
   ['home', 'Home today · Brazil', 'I now work from São João del-Rei with colleagues in Massachusetts.'],

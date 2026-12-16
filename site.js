@@ -15,7 +15,7 @@ else a.removeAttribute('aria-current')})}}},{rootMargin:'-15% 0px -65% 0px'});
 document.querySelectorAll('main section').forEach(s=>observer.observe(s))}document.getElementById('year').textContent=new Date().getFullYear();
 
 
-document.querySelectorAll('.mark img').forEach(img => {
+document.querySelectorAll('.brand-logo img').forEach(img => {
   img.addEventListener('error', () => img.remove());
   if (img.complete && !img.naturalWidth) img.remove();
 });
