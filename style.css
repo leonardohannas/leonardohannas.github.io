@@ -214,3 +214,11 @@ body{font:16.5px/1.65 Charter,"Bitstream Charter","Iowan Old Style","Palatino Li
 .entry-logos img[data-brand="saecomp"]{padding:0;object-fit:cover}
 .entry-logos .brand-logo:has(img[data-brand="theatre"]){width:64px;height:64px;border-radius:50%}
 .entry-logos img[data-brand="theatre"]{padding:0;object-fit:contain;background:#000}
+
+.records .admission-list{list-style:none;padding:0;margin:12px 0 0}
+.admission{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:14px}
+.admission-list .admission{padding:9px 0;font-size:14px;line-height:1.45}
+.admission-list .admission+.admission{border-top:1px solid var(--line);margin:0}
+.admission img{width:100%;height:52px;object-fit:contain;padding:5px;background:#fff;border:1px solid var(--line);border-radius:8px}
+:root[data-theme=dark] .admission img{filter:brightness(.94)}
+@media(max-width:480px){.admission{grid-template-columns:58px minmax(0,1fr);gap:10px}.admission img{height:46px}}

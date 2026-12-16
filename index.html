@@ -11,7 +11,7 @@
   <script>
    try{document.documentElement.dataset.theme=localStorage.getItem('lh-theme')||'light'}catch(e){}
   </script>
-  <link href="style.css?v=10" rel="stylesheet"/>
+  <link href="style.css?v=11" rel="stylesheet"/>
  </head>
  <body>
   <a class="skip" href="#main">
@@ -366,24 +366,27 @@
        I received seven offers and chose Computer Engineering at USP in São Carlos.
        <details>
         <summary>View all seven admission rankings</summary>
-        <ul>
-         <li><strong>1st</strong> · Civil Engineering — PUC-SP</li>
-         <li><strong>2nd among international applicants</strong> · Computer Engineering — University of Coimbra</li>
-         <li><strong>4th</strong> · Control and Automation Engineering — UNESP</li>
-         <li><strong>4th</strong> · Chemical Engineering — UNIFESP</li>
-         <li><strong>6th among international applicants</strong> · Computer Engineering — University of Porto</li>
-         <li><strong>16th</strong> · Computer Engineering — USP</li>
-         <li><strong>20th</strong> · Control and Automation Engineering — UFMG</li>
+        <ul class="admission-list" role="list">
+         <li class="admission"><img src="assets/admissions/pucsp.jpg" alt=""><div><strong>PUC-SP</strong><br><strong>1st</strong> · Civil Engineering</div></li>
+         <li class="admission"><img src="assets/admissions/coimbra.svg" alt=""><div><strong>University of Coimbra</strong><br><strong>2nd among international applicants</strong> · Computer Engineering</div></li>
+         <li class="admission"><img src="assets/admissions/unesp.svg" alt=""><div><strong>UNESP</strong><br><strong>4th</strong> · Control and Automation Engineering</div></li>
+         <li class="admission"><img src="assets/admissions/unifesp.png" alt=""><div><strong>UNIFESP</strong><br><strong>4th</strong> · Chemical Engineering</div></li>
+         <li class="admission"><img src="assets/admissions/porto.jpg" alt=""><div><strong>University of Porto</strong><br><strong>6th among international applicants</strong> · Computer Engineering</div></li>
+         <li class="admission"><img src="assets/logos/usp.svg" alt=""><div><strong>USP</strong><br><strong>16th</strong> · Computer Engineering</div></li>
+         <li class="admission"><img src="assets/admissions/ufmg.jpg" alt=""><div><strong>UFMG</strong><br><strong>20th</strong> · Control and Automation Engineering</div></li>
         </ul>
        </details>
       </div>
      </article>
      <article>
       <time datetime="2018-09">Sep 2018</time>
-      <div>
+      <div class="admission">
+       <img src="assets/admissions/afa.gif" alt="">
+       <div>
        <h3>Aviation Officers Graduation Course selection</h3>
        <p class="issuer">Brazilian Air Force Academy (AFA) · Poliedro Educação</p>
        I passed the academy’s selection process twice, in 2017 and 2018.
+       </div>
       </div>
      </article>
     </section>
