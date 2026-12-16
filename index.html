@@ -9,9 +9,9 @@
   <meta content="Leonardo Hannas — computer engineering, data science and international experience in Brazil and France." name="description"/>
   <meta content="light dark" name="color-scheme"/>
   <script>
-   try{document.documentElement.dataset.theme=localStorage.getItem('lh-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+   try{document.documentElement.dataset.theme=localStorage.getItem('lh-theme')||'light'}catch(e){}
   </script>
-  <link href="style.css" rel="stylesheet"/>
+  <link href="style.css?v=2" rel="stylesheet"/>
  </head>
  <body>
   <a class="skip" href="#main">
@@ -20,7 +20,7 @@
   <header class="header">
    <nav aria-label="Main navigation" class="nav">
     <a aria-label="Leonardo Hannas, home" class="brand" href="#about">
-     LH.
+     Leonardo Hannas
     </a>
     <div class="navlinks">
      <a href="#about">
@@ -84,15 +84,7 @@
    </aside>
    <main id="main">
     <section class="hero" id="about">
-     <p class="eyebrow">
-      Brazil   /   France   /   Remote · USA
-     </p>
-     <h1>
-      Leonardo
-      <em>
-       Hannas
-      </em>
-     </h1>
+     <h1>About</h1>
      <p class="lead">
       I build software in Brazil for a team in Massachusetts. My route here took me through engineering, economics and a French theatre troupe.
      </p>
@@ -490,30 +482,15 @@
     </section>
     <section class="section" id="personal">
      <h2>
-      From São João and back
+      Personal
      </h2>
      <p>
       I left São João del-Rei in my early teens. In São José dos Campos, I prepared for university entrance exams and earned several offers. I chose USP in São Carlos. Two years in France followed, and today I’m back in São João del-Rei, working remotely with my team in Framingham.
      </p>
      <div class="mapbox">
-      <div class="maptop">
-       <span>
-        My map
-       </span>
-       <div class="maptools">
-        <button id="atlantic" type="button">
-         My route
-        </button>
-        <button id="world" type="button">
-         World
-        </button>
-        <button id="brazil">
-         Brazil
-        </button>
-       </div>
-      </div>
       <div class="mapcanvas">
-       <svg aria-label="Select a city" id="map" role="group" viewBox="166 40 365 260" viewBox="150 47 480 240">
+       <svg id="map" role="group" aria-label="Journey map. Drag to move, use plus and minus to zoom." tabindex="0">
+        <defs><pattern id="dots" patternUnits="userSpaceOnUse" width="8" height="8"><circle cx="4" cy="4" r="1.8" fill="var(--land)"/></pattern></defs>
         <g class="land">
          <path d="M900.0,252.7 900.0,253.9 896.8,255.0 896.5,254.1 900.0,252.7ZM894.2,256.0 896.8,256.6 896.4,257.9 893.5,257.9 894.2,256.0ZM0.0,252.7 0.2,253.8 0.0,253.9 0.0,252.7Z">
          </path>
@@ -869,32 +846,23 @@
          </path>
         </g>
        </svg>
+       <div class="zoom">
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="minus" aria-label="Zoom out">−</button>
+       </div>
       </div>
-      <div class="legend">
-       <span>
-        Moves
-       </span>
-       <span>
-        Remote work · Briko
-       </span>
+      <div class="maptools">
+       <button id="play">▶ Play journey</button>
+       <button id="prev" aria-label="Previous stop">←</button>
+       <button id="next" aria-label="Next stop">→</button>
+       <button id="reset">My route</button>
+       <button id="world">World</button>
       </div>
-      <div aria-label="Select a place" class="places">
-      </div>
-      <div aria-live="polite" class="mapinfo">
-       <p class="eyebrow" id="place-period">
-        2020–2026 · Brazil
-       </p>
-       <h3 id="place-title">
-        São Carlos
-       </h3>
-       <p id="place-description">
-        University of São Paulo — computer engineering studies and undergraduate research.
-       </p>
-      </div>
-      <p class="mapcredit">
-       Map data © Natural Earth · Connections show my moves and remote work.
-      </p>
      </div>
+     <div class="legend"><span>Moves</span><span>Remote work · Briko</span></div>
+     <div aria-live="polite" id="caption"></div>
+     <div class="stops" aria-label="Journey milestones"></div>
+     <small class="mapcredit">Map data · Natural Earth</small>
     </section>
     <footer class="footer">
      <span>
@@ -910,9 +878,9 @@
     </footer>
    </main>
   </div>
-  <script src="places.js">
+  <script src="places.js?v=2">
   </script>
-  <script src="site.js">
+  <script src="site.js?v=2">
   </script>
  </body>
 </html>

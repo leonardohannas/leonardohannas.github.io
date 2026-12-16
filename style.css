@@ -1,7 +1,4 @@
 
-:root{--bg:#f7f8fa;--surface:#fff;--ink:#202b35;--muted:#617181;--line:#e0e5ea;--accent:#225b83;--soft:#eaf2f8;--land:#d8e1e5;--border:#f8fafb;--ocean:#eaf0f5;--shadow:0 6px 24px #20304008;--header:#ffffffed;--max:1160px;color-scheme:light}
-
-:root[data-theme=dark]{--bg:#131b23;--surface:#1c2731;--ink:#edf2f6;--muted:#a8b6c4;--line:#344451;--accent:#91c9ed;--soft:#263d4e;--land:#3b4b55;--border:#1b2934;--ocean:#202e3a;--shadow:none;--header:#18232deb;color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:85px}
@@ -62,27 +59,6 @@ p{margin-bottom:14px}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:2px 8px;font-size:11px;color:var(--muted);margin:0 4px 5px 0}
 .cardlink{display:inline-block;font-size:13px;font-weight:650;margin-top:8px}
 .mapbox{border:1px solid var(--line);background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.maptop{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line)}
-.maptop span{font-size:12px;color:var(--muted)}
-.maptools{display:flex;gap:6px}
-.maptools button{border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:4px 10px;font-size:12px;font-weight:600}
-.mapcanvas{background:var(--ocean);position:relative}
-.mapcanvas svg{width:100%;height:auto;display:block;aspect-ratio: 2 / 1}
-.land path{fill:var(--land);stroke:var(--border);stroke-width:.5;vector-effect:non-scaling-stroke}
-.route{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4;opacity:.65;vector-effect:non-scaling-stroke}
-.marker{cursor:pointer;outline:none}
-.marker circle.outer{fill:var(--accent);opacity:.19}
-.marker circle.inner{fill:var(--accent);stroke:var(--surface);stroke-width:1.4}
-.marker.selected circle.outer,.marker:focus circle.outer{opacity:.48}
-.marker text{fill:var(--ink);font-size:10px;font-weight:700;paint-order:stroke;stroke:var(--ocean);stroke-width:3px;stroke-linejoin:round}
-.marker line{stroke:var(--accent);stroke-width:.7}
-.mapinfo{padding:18px 18px 16px;min-height:110px}
-.mapinfo h3{margin-bottom:4px}
-.mapinfo p{font-size:14px;color:var(--muted);margin:0}
-.places{display:flex;gap:7px;flex-wrap:wrap;padding:0 18px 16px}
-.place{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:6px 10px;font-size:12px;font-weight:600}
-.place[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
-.mapcredit{padding:0 18px 10px;font-size:10px;color:var(--muted)}
 .footer{border-top:1px solid var(--line);padding:24px 0;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:12px;top:12px;z-index:100;background:var(--surface);padding:10px}
@@ -120,46 +96,9 @@ html{scroll-padding-top:115px}
 }
 
 
-/* Warm paper, deep green and a custom meridian monogram */
-:root{--bg:#faf9f5;--header:#faf9f5f5;--ink:#192f2c;--accent:#08675d;--muted:#516663;--line:#d6dfda;--soft:#e3f0e9;--ocean:#edf4f0;--land:#bbd4cb;--max:1110px}
-:root[data-theme=dark]{--bg:#101d1d;--header:#101d1df5;--ink:#f5f4ed;--accent:#84ddc4;--surface:#192929;--muted:#b5c6c1;--line:#364947;--soft:#223e38;--ocean:#152c2a;--land:#43635c}
-.brand{font:italic bold 29px Georgia;color:var(--accent)}
-.avatar{background:repeating-radial-gradient(ellipse at 0 100%,transparent 0 8px,#ffffff20 9px 10px),#15594f;color:white;font:italic 46px Georgia;border:0;box-shadow:none}
-h1,h2{font-family:Georgia,serif;font-weight:400}
-.hero h1{font:normal clamp(39px,6.2vw,84px)/1.08 Georgia;letter-spacing:-.058em;margin:12px 0 20px}
-h1 em{color:var(--accent)}
-.hero .lead{font:normal clamp(21px,2.2vw,29px)/1.35 Georgia;color:var(--ink)}
-.section h2{font-size:34px;letter-spacing:-.04em}
-.hero p{font-size:16px}
-.hero .eyebrow{font:600 11px/1.5 monospace;letter-spacing:.12em}
-.btn,.card,.mapbox{border-radius:8px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media(max-width:730px){
- html{scroll-padding-top:125px}
- .sidebar{margin-bottom:24px}
- .avatar{font-size:32px}
- .side-name,.side-role{display:none}
- .navlinks{gap:0;justify-content:space-between}
- .navlinks a{font-size:clamp(10px,3vw,13px)}
- .maptop,.places{flex-wrap:wrap}
- .hero .eyebrow{font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
 .entry{padding-left:58px}
 .mark{position:absolute;left:0;top:0;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font:bold 13px Georgia;color:var(--accent);background:var(--soft)}
 .mark img{position:absolute;width:100%;height:100%;object-fit:contain;background:white;padding:6px}
-.mapcanvas svg{aspect-ratio:365/260}
-.mapcanvas svg[data-mode=world]{aspect-ratio:900/430}
-#map .marker text{font-size:7px}
-.route{stroke-dasharray:none;opacity:.75}
-.route.current{stroke-width:2.5;opacity:1}
-.route.remote{stroke-dasharray:6 5;stroke:#c05a28}
-.legend{display:flex;gap:16px;padding:14px 18px;flex-wrap:wrap;font-size:12px}
-.legend span:before{content:"";display:inline-block;width:26px;border-top:2px solid var(--accent);margin:0 7px 3px 0}
-.legend span+span:before{border-top:2px dashed #c05a28}
-.maptools button[aria-pressed=true]{color:var(--accent);background:var(--soft)}
-.mapinfo{padding-top:0}
 @media(max-width:840px){.navlinks{gap:10px}.navlinks a{font-size:12px}}
 @media(max-width:480px){
  .navlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 8px;text-align:center}
@@ -172,3 +111,50 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
  .place{font-size:11px}
  .mapinfo{padding:10px}
 }
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--header:#fffffff5;--ink:#1c1c1a;--muted:#64635e;--line:#e6e5e2;--accent:#345fae;--soft:#eef3fc;--land:#cececb;--max:1180px;--shadow:none}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121211;--surface:#1a1a19;--header:#191918fa;--ink:#ecebe6;--muted:#a3a29c;--line:#353533;--accent:#8bafe7;--soft:#232c3d;--land:#494947}
+body{font:16.5px/1.65 Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Georgia,"Noto Serif",serif}
+.nav,.social,.date,.btn,.tag,.label,.org,.footer,.legend,.mapcredit,.stops small,.stops b{font-family:system-ui,sans-serif}
+.nav{min-height:56px;padding-block:9px}
+.brand{font-size:17px}
+.shell{padding-top:32px}
+.avatar{background:var(--soft);color:var(--accent);font:italic 44px Georgia}
+.hero h1,.section h2,.side-name{font:700 23px/1.65 Charter,Georgia,serif;letter-spacing:normal;margin:0 0 10px}
+.hero .lead,.hero p,.entry p:last-child,.card p:not(.label){font-size:16.5px;line-height:1.65;color:var(--ink);margin-bottom:12px}
+.hero{padding-top:0}
+.mapbox{background:var(--surface);border-radius:14px}
+.mapcanvas{position:relative}
+#map{display:block;width:100%;height:clamp(330px,34vw,440px);cursor:grab;touch-action:none;user-select:none}
+#map:active{cursor:grabbing}
+.land path{fill:url(#dots);stroke:none}
+.route{fill:none;stroke:var(--accent);stroke-width:2;opacity:.72}
+.remote{stroke-dasharray:6 5}
+.route.current{stroke-width:3;opacity:1}
+.pin{cursor:pointer;fill:var(--accent)}
+.pin text{font:600 12px system-ui;fill:var(--ink);stroke:var(--surface);stroke-width:4;paint-order:stroke}
+.pin .halo{opacity:0}
+.pin:is(:hover,:focus,.active) .halo{opacity:.24}
+.pin.active text{fill:var(--accent)}
+.zoom{position:absolute;top:10px;right:10px;display:grid;gap:4px}
+.maptools{display:flex;gap:6px;padding:10px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.mapbox button,.stop{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;cursor:pointer}
+.mapbox button{font:600 13px system-ui;min-height:36px;min-width:36px;padding:6px 10px}
+.zoom button{font-size:18px}
+#play{background:var(--accent);color:var(--bg)}
+#reset{margin-left:auto}
+.legend{display:flex;gap:16px;margin:10px 0;color:var(--muted);font-size:12px}
+.legend span:before{content:"";display:inline-block;width:24px;border-top:2px solid var(--accent);margin:0 6px 3px 0}
+.legend span+span:before{border-top-style:dashed}
+#caption{font-weight:bold;min-height:28px;margin-bottom:8px}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stop{text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding:13px;font:15px/1.45 Charter,Georgia,serif}
+.stop small,.stop b{font-size:12px;color:var(--muted)}
+.stop strong{font-size:17px}
+.stop b{color:var(--accent);margin:3px 0 6px}
+.stop:hover,.mapbox button:hover,.stop[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.mapcredit{font-size:11px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:900px){.stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){.avatar{font-size:30px}.side-name{margin:0}.brand{font-size:16px}.pin text{font-size:11px}}
+@media(max-width:540px){.stops{grid-template-columns:1fr}.mapbox button{padding:5px 7px}.maptools{gap:4px;padding:7px}#reset{margin-left:0}#map{height:345px}.legend{flex-wrap:wrap}}
+.pin.preview .halo{opacity:.35}

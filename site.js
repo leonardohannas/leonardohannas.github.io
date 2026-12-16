@@ -20,91 +20,198 @@ document.querySelectorAll('.mark img').forEach(img => {
   if (img.complete && !img.naturalWidth) img.remove();
 });
 
-const map = document.getElementById('map');
-const views = {atlantic:'166 40 365 260', world:'0 0 900 430', brazil:'305 250 58 34'};
-const pins = new Map();
-const paths = [];
-const buttons = [];
-const project = ([, lon, lat]) => [(lon + 180)*2.5, (85-lat)*2.5];
 
-function svg(tag, attrs, parent = map) {
-  const el = document.createElementNS(map.namespaceURI, tag);
-  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+const byId = id => document.getElementById(id);
+const map = byId('map');
+const land = map.querySelector('.land');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
+const cards = [], pins = new Map(), paths = [];
+let selected = -1, timer, frame, width, height, camera, overview;
+
+function svg(tag,attrs,parent=map) {
+  const el = document.createElementNS(map.namespaceURI,tag);
+  for (const [attr,value] of Object.entries(attrs)) el.setAttribute(attr,value);
   parent.append(el);
   return el;
 }
-
-trips.forEach(([name, lon, lat, note], i) => {
-  cities['trip'+i] = [name, lon, lat, 10, -10];
-  journey.push(['trip'+i, 'Travel', note, 'travel']);
+trips.forEach(([name,lon,lat,note],i) => {
+  cities['trip'+i] = [name,lon,lat,10,-10];
+  journey.push(['trip'+i,'Travel',note,'travel']);
+  milestones.push(['Travel','Visited']);
 });
 
-journey.forEach(([key, period, note, type], i) => {
-  const [x,y] = project(cities[key]);
-  if (i && type !== 'travel') {
-    const [a,b] = project(cities[journey[i-1][0]]);
-    const bend = type === 'remote' ? -50 : i === 3 ? -45 : i === 5 ? 40 : 1;
-    paths[i] = svg('path', {
-      class: type === 'remote' ? 'route remote' : 'route',
-      d: 'M'+a+' '+b+' Q'+((a+x)/2+bend)+' '+((b+y)/2)+' '+x+' '+y
-    });
+function point(key) {
+  const [,lon,lat] = cities[key];
+  return [(180+lon)*2.5,(85-lat)*2.5];
+}
+function screen(key) {
+  const [x,y] = point(key);
+  return [(x-camera.x)*camera.k+width/2,(y-camera.y)*camera.k+height/2];
+}
+function draw() {
+  const {x,y,k} = camera;
+  const transform = 'translate('+(width/2-x*k)+' '+(height/2-y*k)+') scale('+k+')';
+  land.setAttribute('transform',transform);
+  byId('dots').setAttribute('patternTransform','scale('+(1/k)+')');
+  paths.forEach((path,i) => {
+    const [a,b] = screen(journey[i-1][0]);
+    const [c,d] = screen(journey[i][0]);
+    const bend = [0,.38,.35,-.18,.34,-.18,.32,-.23][i] ?? .2;
+    const midX = (a+c)/2+(b-d)*bend;
+    const midY = (b+d)/2+(c-a)*bend;
+    path.setAttribute('d','M'+a+' '+b+' Q'+midX+' '+midY+' '+c+' '+d);
+  });
+  pins.forEach(({group,text},key) => {
+    const [px,py] = screen(key);
+    group.setAttribute('transform','translate('+px+' '+py+')');
+    group.style.display = px<0 || px>width || py<0 || py>height ? 'none' : '';
+    const [, , ,dx,dy] = cities[key];
+    let left = dx<0;
+    const size = text.getComputedTextLength()+10;
+    if (px<size) left=false;
+    else if (width-px<size) left=true;
+    text.setAttribute('text-anchor',left?'end':'start');
+    text.setAttribute('x',left?-10:10);
+    const offset = key==='usp' ? -13 : key==='home' ? -12 : key==='bordeaux' ? 19 : dy;
+    text.setAttribute('y',clamp(offset,14-py,height-py-5));
+    text.style.visibility = k<overview.k*.85 && journey[selected]?.[0]!==key ? 'hidden':'visible';
+  });
+}
+function move(target,instant=false) {
+  cancelAnimationFrame(frame);
+  const start = camera;
+  const time = performance.now();
+  function animate(now) {
+    const t = instant || reduced.matches ? 1 : clamp((now-time)/650,0,1);
+    const f = t*t*(3-2*t);
+    camera = {};
+    for (const key of ['x','y','k']) camera[key] = start[key]+(target[key]-start[key])*f;
+    draw();
+    if (t<1) frame=requestAnimationFrame(animate);
   }
-  const button = document.createElement('button');
-  button.className = 'place';
-  button.textContent = (type === 'remote' ? '↗ ' : (i+1)+' · ') + cities[key][0];
-  button.addEventListener('click', () => select(i));
-  document.querySelector('.places').append(button);
-  buttons.push(button);
+  animate(time);
+}
+function resize() {
+  width=map.clientWidth;
+  height=map.clientHeight;
+  overview={x:356,y:179,k:Math.min((width-96)/190,(height-80)/183)};
+  camera={...overview};
+  move(overview,true);
+}
+function stop() {
+  clearInterval(timer);
+  timer=null;
+  byId('play').textContent='▶ Play journey';
+}
+function select(i,auto=false) {
+  if (!auto) stop();
+  selected=(i+journey.length)%journey.length;
+  const [key,period,,kind] = journey[selected];
+  byId('caption').textContent=(selected+1)+' / '+journey.length+' · '+cities[key][0]+' — '+period;
+  cards.forEach((card,n)=>card.setAttribute('aria-pressed',String(n===selected)));
+  paths.forEach((path,n)=>{
+    path.classList.toggle('current',n===selected);
+    path.style.opacity=n>selected ? '.2':'';
+  });
+  pins.forEach(({group},id)=>group.classList.toggle('active',id===key));
+  const [x,y]=point(key);
+  const regional = kind==='remote' || [3,5].includes(selected);
+  move(regional ? overview : {x,y,k:Math.min(width/38,height/26)});
+}
+journey.forEach(([key,period,note,type],i)=>{
+  if(i && type!=='travel') paths[i]=svg('path',{class:type==='remote'?'route remote':'route'});
+  const card=document.createElement('button');
+  card.className='stop';
+  const [date,org]=milestones[i];
+  for(const [tag,value] of [['small',date],['strong',cities[key][0]],['b',org],['span',note]]) {
+    const child=document.createElement(tag);
+    child.textContent=value;
+    card.append(child);
+  }
+  card.onclick=()=>{
+    select(i);
+    if(map.getBoundingClientRect().top<0) map.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+  };
+  card.onmouseenter=()=>pins.get(key).group.classList.add('preview');
+  card.onmouseleave=()=>pins.get(key).group.classList.remove('preview');
+  document.querySelector('.stops').append(card);
+  cards.push(card);
 });
-
-for (const [key, city] of Object.entries(cities)) {
-  const [x,y] = project(city);
-  const [, , ,dx,dy] = city;
-  const group = svg('g', {class:'marker', role:'button', tabindex:0,'aria-label':city[0]});
-  const dot = svg('g', {transform:'translate('+x+' '+y+')'}, group);
-  svg('circle',{class:'outer',r:3.2},dot);
-  svg('circle',{class:'inner',r:1.9},dot);
-  const label = svg('g',{},group);
-  svg('line',{x1:x,y1:y,x2:x+dx,y2:y+dy},label);
-  svg('text',{x:x+dx+Math.sign(dx)*2,y:y+dy+2,'text-anchor':dx<0?'end':'start'},label).textContent = city[0];
-  const visit = () => select(journey.findLastIndex(row => row[0] === key), false);
-  group.addEventListener('click', visit);
-  group.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); visit(); }
-  });
-  pins.set(key, {group,dot,label,x,y});
+for (const [key,[name]] of Object.entries(cities)) {
+  const group=svg('g',{class:'pin',role:'button',tabindex:0,'aria-label':name});
+  svg('circle',{r:11,class:'halo'},group);
+  svg('circle',{r:4.8,stroke:'var(--surface)','stroke-width':1.5},group);
+  const text=svg('text',{},group);
+  text.textContent=name;
+  const visit=()=>{
+    const matches=journey.flatMap(([id],i)=>id===key?[i]:[]);
+    select(matches.find(i=>i>selected)??matches[0]);
+  };
+  group.onclick=visit;
+  group.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();visit();}
+  };
+  pins.set(key,{group,text});
 }
-
-function view(mode) {
-  map.setAttribute('viewBox', views[mode]);
-  map.dataset.mode = mode;
-  const local = mode === 'brazil';
-  for (const [key,{group,dot,label,x,y}] of pins) {
-    const inBrazil = ['usp','home','school'].includes(key);
-    group.style.display = local && !inBrazil ? 'none' : '';
-    dot.setAttribute('transform','translate('+x+' '+y+') scale('+(local ? .22 : 1)+')');
-    label.style.display = mode === 'world' ? 'none' : '';
-    // Scale leader lines and labels about their geographic anchor.
-    label.setAttribute('transform',local ? 'translate('+x+' '+y+') scale(.17) translate('+(-x)+' '+(-y)+')' : '');
-  }
-  for (const id of Object.keys(views)) {
-    document.getElementById(id).setAttribute('aria-pressed',String(mode === id));
-  }
+resize();
+new ResizeObserver(resize).observe(map);
+byId('caption').textContent='Select a city or play the journey.';
+byId('prev').onclick=()=>select(selected<0?journey.length-1:selected-1);
+byId('next').onclick=()=>select(selected+1);
+byId('play').onclick=()=>{
+  if(timer) return stop();
+  select(0,true);
+  byId('play').textContent='Ⅱ Pause';
+  timer=setInterval(()=>{
+    select(selected+1,true);
+    if(selected===journey.length-1) stop();
+  },3000);
+};
+function reset(world) {
+  stop();
+  selected=-1;
+  byId('caption').textContent='Select a city or play the journey.';
+  cards.forEach(card=>card.setAttribute('aria-pressed','false'));
+  paths.forEach(path=>{path.style.opacity='';path.classList.remove('current');});
+  pins.forEach(({group})=>group.classList.remove('active'));
+  move(world?{x:450,y:215,k:Math.min(width/900,height/430)}:overview);
 }
-
-function select(i, focusMap = true) {
-  const [key, period, note, type] = journey[i];
-  if (focusMap) view(type === 'travel' ? 'world' : [0,1,2,6].includes(i) ? 'brazil' : 'atlantic');
-  document.getElementById('place-title').textContent = cities[key][0];
-  document.getElementById('place-period').textContent = period;
-  document.getElementById('place-description').textContent = note;
-  buttons.forEach((el,n) => el.setAttribute('aria-pressed',String(i===n)));
-  paths.forEach((el,n) => el.classList.toggle('current',n===i));
-  pins.forEach(({group},id) => {
-    group.classList.toggle('selected',id===key);
-    group.setAttribute('aria-pressed',String(id===key));
-  });
+byId('reset').onclick=()=>reset(false);
+byId('world').onclick=()=>reset(true);
+function zoom(factor,x=width/2,y=height/2,instant=false) {
+  stop();
+  const k=clamp(camera.k*factor,Math.min(width/900,height/430),42);
+  const diff=1/camera.k-1/k;
+  move({x:camera.x+(x-width/2)*diff,y:camera.y+(y-height/2)*diff,k},instant);
 }
-
-for (const id of Object.keys(views)) document.getElementById(id).onclick = () => view(id);
-select(7);
+byId('plus').onclick=()=>zoom(1.65);
+byId('minus').onclick=()=>zoom(1/1.65);
+map.onwheel=e=>{
+  e.preventDefault();
+  const box=map.getBoundingClientRect();
+  zoom(Math.exp(-e.deltaY*.002),e.clientX-box.left,e.clientY-box.top,true);
+};
+map.onkeydown=e=>{
+  if(e.key==='+'||e.key==='=') zoom(1.65);
+  else if(e.key==='-') zoom(1/1.65);
+  else if(e.key==='ArrowRight') byId('next').click();
+  else if(e.key==='ArrowLeft') byId('prev').click();
+  else return;
+  e.preventDefault();
+};
+let drag;
+map.onpointerdown=e=>{
+  if(e.target.closest('.pin') || !e.isPrimary) return;
+  stop();
+  cancelAnimationFrame(frame);
+  map.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,start:camera};
+};
+map.onpointermove=e=>{
+  if(!drag||!e.isPrimary) return;
+  const {x,y,start}=drag;
+  camera={x:clamp(start.x+(x-e.clientX)/start.k,0,900),y:clamp(start.y+(y-e.clientY)/start.k,0,430),k:start.k};
+  draw();
+};
+map.onlostpointercapture=()=>{drag=null;};

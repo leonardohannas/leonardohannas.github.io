@@ -20,3 +20,14 @@ const journey = [
 ];
 // Add trips as [name, longitude, latitude, short description].
 const trips = [];
+
+const milestones = [
+  ['Early years', 'Minas Gerais, Brazil'],
+  ['Before 2020', 'University entrance exams'],
+  ['2020 – 2023', 'University of São Paulo'],
+  ['2023 – 2025', 'Télécom Paris · Paris Dauphine – PSL'],
+  ['2025', 'OVHcloud'],
+  ['2025 – 2026', 'USP · Undergraduate thesis'],
+  ['Today', 'Minas Gerais, Brazil'],
+  ['2026 – Present', 'Briko · Remote']
+];
