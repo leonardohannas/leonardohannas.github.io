@@ -12,7 +12,7 @@ const cities = {
 const journey = [
   ['birth', 'Birthplace · Minas Gerais', 'I was born in Belo Horizonte and moved to São João del-Rei when I was very young.'],
   ['home', 'Childhood · Minas Gerais', 'I grew up in São João del-Rei before moving to São Paulo state in my early teens.'],
-  ['school', 'School · São Paulo state', 'I prepared for university entrance exams here and chose computer engineering at USP.'],
+  ['school', 'School · São Paulo state', 'I prepared for entrance exams at Poliedro Educação and chose Computer Engineering at USP.'],
   ['usp', 'University · Brazil', 'I joined EESC Finance and SAEComp and researched impulsive differential equations at USP.'],
   ['paris', 'Engineering & economics · France', 'I studied at Télécom Paris and Paris Dauphine – PSL, worked on digital markets research and performed in French.'],
   ['bordeaux', 'Industry · France', 'I built data tools and dashboards at OVHcloud.'],
@@ -26,7 +26,7 @@ const trips = [];
 const milestones = [
   ['Birthplace', 'Minas Gerais, Brazil'],
   ['Early years', 'Minas Gerais, Brazil'],
-  ['Before 2020', 'University entrance exams'],
+  ['Through Jan 2020', 'Poliedro Educação'],
   ['2020 – 2023', 'University of São Paulo'],
   ['2023 – 2025', 'Télécom Paris · Paris Dauphine – PSL'],
   ['2025', 'OVHcloud'],
