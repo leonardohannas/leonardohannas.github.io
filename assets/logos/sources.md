@@ -8,4 +8,4 @@
 - [telecom](https://www.telecom-paris.fr/wp-content-EvDsK19/uploads/2024/01/logo_telecom_ipparis_rvb_fond_h-770x360.png)
 - [briko](https://brikoseguros.com/assets/company-website/img/home/logo-briko.svg?v=230374285d)
 - [poliedro](https://www.sistemapoliedro.com.br/app/themes/se-theme/resources/assets/img/logo-poliedro-se.svg?1.15.3)
-- [finance](https://static.wixstatic.com/media/258c0e_d948673366c1470cbdb0d15661fb9c74~mv2.png/v1/fill/w_218,h_54,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/258c0e_d948673366c1470cbdb0d15661fb9c74~mv2.png)
+- EESC Finance and SAEComp — supplied by Leonardo Hannas
